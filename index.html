@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KORYA — L'Authenticité à l'état pur</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ============================================
+           VARIABLES CSS & RESET
+           ============================================ */
+        :root {
+            /* Palette de couleurs */
+            --color-or: #C5A059;
+            --color-beige: #F9F6F1;
+            --color-anthracite: #1A1A1A;
+            --color-blanc: #FFFFFF;
+            --color-gris-clair: #E5E5E5;
+            --color-gris-moyen: #8B8B8B;
+            
+            /* Typographie */
+            --font-titre: 'Cormorant Garamond', serif;
+            --font-corps: 'Montserrat', sans-serif;
+            
+            /* Espacements */
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 4rem;
+            --spacing-xl: 6rem;
+            
+            /* Transitions */
+            --transition-rapide: 0.2s ease;
+            --transition-moyenne: 0.4s ease;
+            --transition-lente: 0.6s ease;
+            
+            /* Ombres */
+            --ombre-legere: 0 2px 10px rgba(0, 0, 0, 0.05);
+            --ombre-moyenne: 0 4px 20px rgba(0, 0, 0, 0.1);
+            --ombre-forte: 0 10px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-corps);
+            background-color: var(--color-beige);
+            color: var(--color-anthracite);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-titre);
+            font-weight: 600;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color var(--transition-rapide);
+        }
+
+        button {
+            font-family: var(--font-corps);
+            cursor: pointer;
+            border: none;
+            outline: none;
+            transition: all var(--transition-rapide);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* ============================================
+           NAVIGATION STICKY
+           ============================================ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(249, 246, 241, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+            padding: var(--spacing-sm) var(--spacing-md);
+            transition: all var(--transition-moyenne);
+        }
+
+        .navbar.scrolled {
+            padding: var(--spacing-xs) var(--spacing-md);
+            background: rgba(249, 246, 241, 0.95);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-titre);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-or);
+            letter-spacing: 0.1em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--spacing-md);
+        }
+
+        .nav-link {
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            position: relative;
+            padding: var(--spacing-xs) 0;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--color-or);
+            transition: width var(--transition-moyenne);
+        }
+
+        .nav-link:hover {
+            color: var(--color-or);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .cart-icon {
+            position: relative;
+            font-size: 1.2rem;
+            color: var(--color-anthracite);
+            transition: color var(--transition-rapide);
+        }
+
+        .cart-icon:hover {
+            color: var(--color-or);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--color-or);
+            color: var(--color-blanc);
+            font-size: 0.7rem;
+            font-weight: 600;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Menu Mobile Toggle */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            padding: var(--spacing-xs);
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 2px;
+            background: var(--color-anthracite);
+            transition: all var(--transition-rapide);
+        }
+
+        /* ============================================
+           HERO SECTION
+           ============================================ */
+        .hero {
+            height: 100vh;
+            min-height: 600px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.7);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: var(--color-blanc);
+            padding: var(--spacing-md);
+            max-width: 800px;
+        }
+
+        .hero-subtitle {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            margin-bottom: var(--spacing-sm);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards 0.5s;
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: var(--spacing-md);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards 0.7s;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            margin-bottom: var(--spacing-lg);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards 0.9s;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: var(--color-or);
+            color: var(--color-blanc);
+            padding: 1rem 2.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            border: 1px solid var(--color-or);
+            transition: all var(--transition-moyenne);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards 1.1s;
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--color-or);
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============================================
+           SECTIONS GÉNÉRALES
+           ============================================ */
+        section {
+            padding: var(--spacing-xl) var(--spacing-md);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .section-subtitle {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--color-or);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: var(--color-anthracite);
+        }
+
+        /* Animation Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all var(--transition-lente);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============================================
+           CATÉGORIES
+           ============================================ */
+        .categories {
+            background: var(--color-blanc);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-md);
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .category-card {
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-lente);
+        }
+
+        .category-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .category-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: var(--spacing-md);
+            background: linear-gradient(transparent, rgba(26, 26, 26, 0.8));
+            color: var(--color-blanc);
+        }
+
+        .category-name {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .category-count {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* ============================================
+           FILTRES
+           ============================================ */
+        .filters-container {
+            max-width: 1400px;
+            margin: 0 auto var(--spacing-lg);
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: var(--spacing-sm);
+        }
+
+        .filter-btn {
+            padding: 0.8rem 1.5rem;
+            background: transparent;
+            border: 1px solid var(--color-gris-clair);
+            color: var(--color-anthracite);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: all var(--transition-rapide);
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--color-or);
+            border-color: var(--color-or);
+            color: var(--color-blanc);
+        }
+
+        /* ============================================
+           GRILLE PRODUITS
+           ============================================ */
+        .products {
+            background: var(--color-beige);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: var(--spacing-md);
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: var(--color-blanc);
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: var(--ombre-legere);
+            transition: all var(--transition-moyenne);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .product-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .product-card:hover {
+            box-shadow: var(--ombre-moyenne);
+            transform: translateY(-5px);
+        }
+
+        .product-image {
+            position: relative;
+            height: 300px;
+            overflow: hidden;
+            background: var(--color-gris-clair);
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-lente);
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: var(--spacing-sm);
+            left: var(--spacing-sm);
+            background: var(--color-or);
+            color: var(--color-blanc);
+            padding: 0.3rem 0.8rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .product-actions {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: var(--spacing-sm);
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-xs);
+            transform: translateY(100%);
+            transition: transform var(--transition-moyenne);
+        }
+
+        .product-card:hover .product-actions {
+            transform: translateY(0);
+        }
+
+        .add-to-cart-btn {
+            background: var(--color-anthracite);
+            color: var(--color-blanc);
+            padding: 0.8rem 1.5rem;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            flex: 1;
+            max-width: 200px;
+        }
+
+        .add-to-cart-btn:hover {
+            background: var(--color-or);
+        }
+
+        .product-info {
+            padding: var(--spacing-md);
+        }
+
+        .product-category {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--color-gris-moyen);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .product-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: var(--spacing-xs);
+            color: var(--color-anthracite);
+        }
+
+        .product-origin {
+            font-size: 0.85rem;
+            color: var(--color-or);
+            font-style: italic;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .product-price {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--color-anthracite);
+        }
+
+        .product-ritual {
+            font-size: 0.85rem;
+            color: var(--color-gris-moyen);
+            margin-top: var(--spacing-sm);
+            line-height: 1.5;
+        }
+
+        /* ============================================
+           SIDE CART DRAWER
+           ============================================ */
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(26, 26, 26, 0.5);
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-moyenne);
+        }
+
+        .cart-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -450px;
+            width: 450px;
+            max-width: 100%;
+            height: 100%;
+            background: var(--color-blanc);
+            z-index: 2001;
+            transition: right var(--transition-moyenne);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-drawer.active {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: var(--spacing-md);
+            border-bottom: 1px solid var(--color-gris-clair);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .close-cart {
+            background: none;
+            font-size: 1.5rem;
+            color: var(--color-anthracite);
+            padding: var(--spacing-xs);
+        }
+
+        .close-cart:hover {
+            color: var(--color-or);
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: var(--spacing-md);
+        }
+
+        .cart-item {
+            display: flex;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-sm);
+            border-bottom: 1px solid var(--color-gris-clair);
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .cart-item-price {
+            color: var(--color-or);
+            font-weight: 500;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-top: var(--spacing-xs);
+        }
+
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            background: var(--color-beige);
+            border: 1px solid var(--color-gris-clair);
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quantity-btn:hover {
+            background: var(--color-or);
+            color: var(--color-blanc);
+            border-color: var(--color-or);
+        }
+
+        .quantity-value {
+            min-width: 30px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .remove-item {
+            background: none;
+            color: var(--color-gris-moyen);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            margin-left: auto;
+        }
+
+        .remove-item:hover {
+            color: var(--color-anthracite);
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: var(--spacing-lg);
+            color: var(--color-gris-moyen);
+        }
+
+        .cart-footer {
+            padding: var(--spacing-md);
+            border-top: 1px solid var(--color-gris-clair);
+            background: var(--color-beige);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .cart-total-label {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .cart-total-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-or);
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background: var(--color-anthracite);
+            color: var(--color-blanc);
+            padding: 1rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .checkout-btn:hover {
+            background: var(--color-or);
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        footer {
+            background: var(--color-anthracite);
+            color: var(--color-blanc);
+            padding: var(--spacing-xl) var(--spacing-md) var(--spacing-lg);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+        }
+
+        .footer-brand .logo {
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .footer-brand p {
+            color: var(--color-gris-moyen);
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .footer-section h4 {
+            font-size: 1.2rem;
+            margin-bottom: var(--spacing-md);
+            color: var(--color-or);
+        }
+
+        .footer-links li {
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .footer-links a {
+            color: var(--color-gris-moyen);
+            font-size: 0.9rem;
+            transition: color var(--transition-rapide);
+        }
+
+        .footer-links a:hover {
+            color: var(--color-or);
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: var(--spacing-xs);
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--color-blanc);
+            font-family: var(--font-corps);
+            font-size: 0.9rem;
+        }
+
+        .newsletter-input::placeholder {
+            color: var(--color-gris-moyen);
+        }
+
+        .newsletter-btn {
+            background: var(--color-or);
+            color: var(--color-blanc);
+            padding: 0.8rem 1.5rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        .newsletter-btn:hover {
+            background: var(--color-blanc);
+            color: var(--color-anthracite);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: var(--spacing-lg) auto 0;
+            padding-top: var(--spacing-md);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: var(--color-gris-moyen);
+            font-size: 0.85rem;
+        }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--color-beige);
+                flex-direction: column;
+                padding: var(--spacing-md);
+                gap: var(--spacing-sm);
+                border-bottom: 1px solid var(--color-gris-clair);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .cart-drawer {
+                width: 100%;
+                right: -100%;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: var(--spacing-sm);
+            }
+
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .category-card {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 375px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-image {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">KORYA</a>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#accueil" class="nav-link">Accueil</a></li>
+                <li><a href="#categories" class="nav-link">Catégories</a></li>
+                <li><a href="#produits" class="nav-link">Boutique</a></li>
+                <li><a href="#histoire" class="nav-link">Notre Histoire</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <button class="cart-icon" id="cartIcon">
+                    🛒
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="menu-toggle" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="accueil">
+        <img 
+            src="https://images.unsplash.com/photo-1556228720-1987df1c52b9?w=1920&h=1080&fit=crop" 
+            alt="Produits Korya" 
+            class="hero-bg"
+            loading="eager"
+        >
+        <div class="hero-content">
+            <p class="hero-subtitle">Cosmétiques Haut de Gamme</p>
+            <h1 class="hero-title">L'Authenticité à l'état pur</h1>
+            <p class="hero-description">Découvrez nos trésors exotiques et soins esthétiques d'exception, inspirés des rituels de beauté ancestraux.</p>
+            <a href="#produits" class="btn-primary">Explorer la Collection</a>
+        </div>
+    </header>
+
+    <!-- Categories Section -->
+    <section class="categories" id="categories">
+        <div class="section-header reveal">
+            <p class="section-subtitle">Nos Univers</p>
+            <h2 class="section-title">Catégories</h2>
+        </div>
+        
+        <div class="categories-grid">
+            <article class="category-card reveal" data-category="soins">
+                <img 
+                    src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&h=600&fit=crop" 
+                    alt="Soins Esthétiques"
+                    loading="lazy"
+                >
+                <div class="category-overlay">
+                    <h3 class="category-name">Soins Esthétiques</h3>
+                    <p class="category-count">20 produits</p>
+                </div>
+            </article>
+            
+            <article class="category-card reveal" data-category="huiles">
+                <img 
+                    src="https://images.unsplash.com/photo-1608248597279-f99d160bfbc8?w=600&h=600&fit=crop" 
+                    alt="Huiles Précieuses"
+                    loading="lazy"
+                >
+                <div class="category-overlay">
+                    <h3 class="category-name">Huiles Précieuses</h3>
+                    <p class="category-count">20 produits</p>
+                </div>
+            </article>
+            
+            <article class="category-card reveal" data-category="epicerie">
+                <img 
+                    src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=600&h=600&fit=crop" 
+                    alt="Épicerie Exotique"
+                    loading="lazy"
+                >
+                <div class="category-overlay">
+                    <h3 class="category-name">Épicerie Exotique</h3>
+                    <p class="category-count">20 produits</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="produits">
+        <div class="section-header reveal">
+            <p class="section-subtitle">Collection Exclusive</p>
+            <h2 class="section-title">Nos Produits</h2>
+        </div>
+        
+        <div class="filters-container reveal">
+            <button class="filter-btn active" data-filter="all">Tous</button>
+            <button class="filter-btn" data-filter="soins">Soins Esthétiques</button>
+            <button class="filter-btn" data-filter="huiles">Huiles Précieuses</button>
+            <button class="filter-btn" data-filter="epicerie">Épicerie Exotique</button>
+        </div>
+        
+        <div class="products-grid" id="productsGrid">
+            <!-- Produits générés dynamiquement via JavaScript -->
+        </div>
+    </section>
+
+    <!-- Storytelling Section -->
+    <section class="storytelling" id="histoire" style="background: var(--color-blanc);">
+        <div class="section-header reveal">
+            <p class="section-subtitle">Notre Engagement</p>
+            <h2 class="section-title">L'Origine de Nos Trésors</h2>
+        </div>
+        
+        <div style="max-width: 900px; margin: 0 auto; text-align: center;" class="reveal">
+            <p style="font-size: 1.1rem; line-height: 2; color: var(--color-gris-moyen); margin-bottom: var(--spacing-md);">
+                Chez KORYA, nous croyons que la beauté véritable naît de l'authenticité. 
+                Chaque produit est soigneusement sélectionné auprès de producteurs locaux 
+                qui perpétuent des traditions ancestrales. Du beurre de Karité du Burkina Faso 
+                à l'huile de Baobab du Sénégal, en passant par les épices rares de Madagascar, 
+                nous vous offrons l'essence même des trésors exotiques.
+            </p>
+            <p style="font-size: 1.1rem; line-height: 2; color: var(--color-gris-moyen);">
+                Nos rituels de beauté sont conçus pour transformer votre routine quotidienne 
+                en un moment de pure sensualité et de connexion avec la nature.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="#" class="logo">KORYA</a>
+                <p>L'Authenticité à l'état pur. Cosmétiques haut de gamme, soins esthétiques et trésors exotiques pour une beauté naturelle et rayonnante.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Boutique</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Soins Esthétiques</a></li>
+                    <li><a href="#">Huiles Précieuses</a></li>
+                    <li><a href="#">Épicerie Exotique</a></li>
+                    <li><a href="#">Nouveautés</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Aide & Contact</h4>
+                <ul class="footer-links">
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Livraison</a></li>
+                    <li><a href="#">Retours</a></li>
+                    <li><a href="#">Nous Contacter</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Newsletter</h4>
+                <p style="color: var(--color-gris-moyen); font-size: 0.9rem; margin-bottom: var(--spacing-sm);">
+                    Recevez nos offres exclusives et conseils beauté.
+                </p>
+                <form class="newsletter-form" onsubmit="event.preventDefault();">
+                    <input type="email" placeholder="Votre email" class="newsletter-input" required>
+                    <button type="submit" class="newsletter-btn">OK</button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 KORYA. Tous droits réservés. | Mentions Légales | Politique de Confidentialité</p>
+        </div>
+    </footer>
+
+    <!-- Cart Drawer -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <aside class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3 class="cart-title">Mon Panier</h3>
+            <button class="close-cart" id="closeCart">×</button>
+        </div>
+        
+        <div class="cart-items" id="cartItems">
+            <!-- Items du panier générés dynamiquement -->
+        </div>
+        
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span class="cart-total-label">Total</span>
+                <span class="cart-total-value" id="cartTotal">0,00 €</span>
+            </div>
+            <button class="checkout-btn" onclick="alert('Merci pour votre commande !')">Commander</button>
+        </div>
+    </aside>
+
+    <script type="module">
+        // ============================================
+        // DONNÉES PRODUITS
+        // ============================================
+        const productsData = [
+            // SOINS ESTHÉTIQUES (20 produits)
+            {
+                id: 1,
+                name: "Crème Éclat Karité",
+                category: "soins",
+                price: 45.00,
+                origin: "Beurre de Karité du Burkina Faso",
+                ritual: "Appliquez matin et soir sur visage nettoyé pour une hydratation intense.",
+                badge: "Bestseller",
+                image: "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=600&h=600&fit=crop"
+            },
+            {
+                id: 2,
+                name: "Sérum Régénérant Baobab",
+                category: "soins",
+                price: 68.00,
+                origin: "Huile de Baobab du Sénégal",
+                ritual: "3 gouttes le soir avant votre crème pour une peau repulpée.",
+                badge: "Nouveau",
+                image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600&h=600&fit=crop"
+            },
+            {
+                id: 3,
+                name: "Masque Purifiant Argile",
+                category: "soins",
+                price: 38.00,
+                origin: "Argile Verte d'Afrique du Nord",
+                ritual: "Posez 15 minutes une fois par semaine pour purifier la peau.",
+                badge: "",
+                image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&h=600&fit=crop"
+            },
+            {
+                id: 4,
+                name: "Gommage Sucre Vanille",
+                category: "soins",
+                price: 42.00,
+                origin: "Sucre de Canne de Madagascar",
+                ritual: "Massez sur peau humide puis rincez pour une douceur absolue.",
+                badge: "",
+                image: "https://images.unsplash.com/photo-1601049541289-9b3b7d5d74bd?w=600&h=600&fit=crop"
+            },
+            {
+                id: 5,
+                name: "Lait Corporel Coco",
+                category: "soins",
+                price: 35.00,
+                origin: "Lait de Coco des Comores",
+                ritual: "Appliquez après la douche pour nourrir et parfumer la peau.",
+                badge: "",
+                image: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600&h=600&fit=crop"
+            },
+            {
+                id: 6,
+                name: "Contour des Yeux Orchidée",
+                category: "soins",
+                price: 52.00,
+                origin: "Extrait d'Orchidée de Madagascar",
+                ritual: "Tapotez délicatement matin et soir pour réduire les cernes.",
+                badge: "Premium",
+                image: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=600&h=600&fit=crop"
+            },
+            {
+                id: 7,
+                name: "Eau Micellaire Rose",
+                category: "soins",
+                price: 28.00,
+                origin: "Eau de Rose du Maroc",
+                ritual: "Nettoyez votre visage matin et soir sans rinçage.",
+                badge: "",
+                image: "https://images.unsplash.com/photo-1629198688000-71f23e745b6e?w=600&h=600&fit=crop"
+            },
+            {
+                id: 8,
+                name: "Baume Lèvres Mangue",
+                category: "soins",
+                price: 18.00,
+                origin: "Beurre de Mangue d'Afrique de l'Ouest",
+                ritual: "Appliquez autant que nécessaire pour des lèvres hydratées.",
+                badge: "",
+                image: "https://images.unsplash.com/photo-1629198774018-5db61737c6c6?w=600&h=600&fit=crop"
+            },
+            {
+                id: 9,
+                name: "Tonique Concombre",
+                category: "soins",
+                price: 32.00,
+                origin: "Concombre du Kenya",
+                ritual: "Vaporisez sur le visage pour rafraîchir et tonifier.",
+                badge: "",
+                image: "https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?w=600&h=600&fit=crop"
+            },
+            {
+                id: 10,
+                name: "Crème Mains Cacao",
+                category: "soins",
+                price: 22.00,
+                origin: "Beurre de Cacao du Ghana",
+                ritual: "Massez vos mains après chaque lavage.",
+                badge: "",
+                image: "https://images.unsplash.com/photo-1608248597279-f99d160bfbc8?w=600&h=600&fit=crop"
+            },
+            {
+                id: 11,
+                name: "Huile de Nuit Jasmin",
+                category: "soins",
+                price: 58.00,
+                origin: "Jasmin Sambac de Tunisie",
+                ritual: "Appliquez 5 gouttes le soir pour une régénération nocturne.",
+                badge: "Luxury",
+                image: "https://images.unsplash.com/photo-1601049541289-9b3b7d5d74bd?w=600&h=600&fit=crop"
+            },
+            {
+                id: 12,
+                name: "Brume Hydratante Aloe",
+                category: "soins",
+                price: 26.00,
+                origin: "Aloe Vera du Cap-Vert",
+                ritual: "Vaporisez tout au long de la journée pour hydrater.",
+                badge: "",
+                image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600&h=600&fit=crop"
+            },
+            {
+                id: 13,
+                name: "Savon Noir Traditionnel",
+                category: "soins",
+                price: 15.00,
+                origin: "Olive Noire du Maroc",
+                ritual: "Utilisez sous la douche pour un gommage profond.",
+                badge: "",
+                image: "https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?w=600&h=600&fit=crop"
+            },
+            {
+                id: 14,
+                name: "Gel Douche Fleur d'Oranger",
+                category: "soins",
+                price: 24.00,
+                origin: "Fleur d'Oranger de Tunisie",
+                ritual: "Utilisez quotidiennement pour un nettoyage doux et parfumé.",
+                badge: "",
+                image: "https://images.unsplash.com/photo-1556228720-1987df1c52b9?w=600&h=600&fit=crop"
+            },
+            {
+                id: 15,
+                name: "Déodorant Naturel Citron",
+                category: "soins",
+                price: 19.00,
+                origin: "Citron Vert de Madagascar",
+                ritual: "Appliquez sur peau sèche pour une protection 24h.",
+                badge: "Bio",
+                image: "https://images.unsplash.com/photo-1629198774018-5db61737c6c6?w=600&h=600&fit=crop"
+            },
+            {
+                id: 16,
+                name: "Crème Pieds Menthe",
+                category: "soins",
+                price: 27.00,
+                origin: "Menthe du Maroc",
+                ritual: "Massez vos pieds le soir pour soulager les tensions.",
+                badge: "",
+                image: "https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?w=600&h=600&fit=crop"
+            },
+            {
+                id: 17,
+                name: "Huile Démaquillante Olive",
+                category: "soins",
+                price: 34.00,
+                origin: "Olive de Tunisie",
+                ritual: "Massez sur visage sec puis rincez pour éliminer le maquillage.",
+                badge: "",
+                image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&h=600&fit=crop"
+            },
+            {
+                id: 18,
+                name: "Masque Cheveux Karité",
+                category: "soins",
+                price: 48.00,
+                origin: "Karité du Mali",
+                ritual: "Laissez poser 30 minutes avant shampooing pour réparer.",
+                badge: "",
+                image: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&h=600&fit=crop"
+            },
+            {
+                id: 19,
+                name: "Sérum Barbe Cèdre",
+                category: "soins",
+                price: 39.00,
+                origin: "Cèdre de l'Atlas du Maroc",
+                ritual: "Appliquez quelques gouttes pour nourrir et parfumer la barbe.",
+                badge: "Homme",
+                image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600&h=600&fit=crop"
+            },
+            {
+                id: 20,
+                name: "Poudre Teint Naturelle",
+                category: "soins",
+                price: 55.00,
+                origin: "Minéraux d'Afrique du Sud",
+                ritual: "Appliquez avec un pinceau pour un teint naturel et lumineux.",
+                badge: "Maquillage",
+                image: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=600&h=600&fit=crop"
+            },
+
+            // HUILES PRÉCIEUSES (20 produits)
+            {
+                id: 21,
+                name: "Huile de Karité Pure",
+                category: "huiles",
+                price: 32.00,
+                origin: "Karité Brut du Burkina Faso",
+                ritual: "Utilisez pure ou mélangée pour nourrir peau et cheveux.",
+                badge: "100% Pure",
+                image: "https://images.unsplash.com/photo-1608248597279-f99d160bfbc8?w=600&h=600&fit=crop"
+            },
+            {
+                id: 22,
+                name: "Huile de Baobab Vierge",
+                category: "huiles",
+                price: 45.00,
+                origin: "Baobab du Sénégal",
+                ritual: "Idéale pour les peaux matures et les vergetures.",
+                badge: "Pression à Froid",
+                image: "https://images.unsplash.com/photo-1601049541289-9b3b7d5d74bd?w=600&h=600&fit=crop"
+            },
+            {
+                id: 23,
+                name: "Huile d'Argan Royale",
+                category: "huiles",
+                price: 52.00,
+                origin: "Arganier du Maroc",
+                ritual: "Quelques gouttes pour illuminer teint et pointes de cheveux.",
+                badge: "AOP",
+                image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600&h=600&fit=crop"
+            },
+            {
+                id: 24,
+                name: "Huile de Coco Bio",
+                category: "huiles",
+                price: 28.00,
+                origin: "Coco des Comores",
+                ritual: "Polyvalente : cuisine, corps, cheveux et démaquillant.",
+                badge: "Bio",
+                image: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600&h=600&fit=crop"
+            },
+            {
+                id: 25,
+                name: "Huile de Jojoba Dorée",
+                category: "huiles",
+                price: 38.00,
+                origin: "Jojoba d'Égypte",
+                ritual: "Parfaite pour les peaux grasses et mixtes.",
+                badge: "",
+                image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&h=600&fit=crop"
+            },
+            {
+                id: 26,
+                name: "Huile de Ricin Noire",
+                category: "huiles",
+                price: 24.00,
+                origin: "Ricin de Madagascar",
+                ritual: "Stimule la pousse des cheveux et des cils.",
+                badge: "",
+                image: "https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?w=600&h=600&fit=crop"
+            },
+            {
+                id: 27,
+                name: "Huile d'Amande Douce",
+                category: "huiles",
+                price: 26.00,
+                origin: "Amande de Tunisie",
+                ritual: "Douceur extrême pour peaux sensibles et bébés.",
+                badge: "",
+                image: "https://images.unsplash.com/photo-1601049541289-9b3b7d5d74bd?w=600&h=600&fit=crop"
+            },
+            {
+                id: 28,
+                name: "Huile de Neem Purifiante",
+                category: "huiles",
+                price: 35.00,
+                origin: "Neem d'Inde",
+                ritual: "Traitement naturel contre les imperfections.",
+                badge: "",
+                image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600&h=600&fit=crop"
+            },
+            {
+                id: 29,
+                name: "Huile de Macadamia",
+                category: "huiles",
+                price: 42.00,
+                origin: "Macadamia du Kenya",
+                ritual: "Riche en oméga-7, idéale pour peaux sèches.",
+                badge: "",
+                image: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=600&h=600&fit=crop"
+            },
+            {
+                id: 30,
+                name: "Huile de Sésame Tonique",
+                category: "huiles",
+                price: 22.00,
+                origin: "Sésame d'Éthiopie",
+                ritual: "Stimule la circulation et réchauffe le corps.",
+                badge: "",
+                image: "https://images.unsplash.com/photo-1608248597279-f99d160bfbc8?w=600&h=600&fit=crop"
+            },
+            {
+                id: 31,
+                name: "Huile de Tsubaki Camélia",
+                category: "huiles",
+                price: 48.00,
+                origin: "Camélia de Chine",
+                ritual: "Secret de beauté des geishas pour cheveux brillants.",
+                badge: "Tradition",
+                image: "https://images.unsplash.com/photo-1601049541289-9b3b7d5d74bd?w=600&h=600&fit=crop"
+            },
+            {
+                id: 32,
+                name: "Huile de Fig de Barbarie",
+                category: "huiles",
+                price: 65.00,
+                origin: "Fig de Barbarie du Maroc",
+                ritual: "L'or vert anti-âge, riche en vitamine E.",
+                badge: "Rare",
+                image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600&h=600&fit=crop"
+            },
+            {
+                id: 33,
+                name: "Huile de Grenade Antioxydante",
+                category: "huiles",
+                price: 55.00,
+                origin: "Grenade de Tunisie",
+                ritual: "Protège des radicaux libres et illumine le teint.",
+                badge: "",
+                image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&h=600&fit=crop"
+            },
+            {
+                id: 34,
+                name: "Huile de Nigelle Bénie",
+                category: "huiles",
+                price: 30.00,
+                origin: "Nigelle d'Égypte",
+                ritual: "Huile sacrée aux multiples vertus thérapeutiques.",
+                badge: "",
+                image: "https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?w=600&h=600&fit=crop"
+            },
+            {
+                id: 35,
+                name: "Huile de Rose Musquée",
+                category: "huiles",
+                price: 58.00,
+                origin: "Rose du Chili",
+                ritual: "Répare cicatrices et atténue taches pigmentaires.",
+                badge: "",
+                image: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=600&h=600&fit=crop"
+            },
+            {
+                id: 36,
+                name: "Huile de Chanvre Apaisante",
+                category: "huiles",
+                price: 36.00,
+                origin: "Chanvre de France",
+                ritual: "Calme les peaux irritées et sujettes à l'eczéma.",
+                badge: "",
+                image: "https://images.unsplash.com/photo-1608248597279-f99d160bfbc8?w=600&h=600&fit=crop"
+            },
+            {
+                id: 37,
+                name: "Huile de Pépin de Raisin",
+                category: "huiles",
+                price: 25.00,
+                origin: "Raisin d'Afrique du Sud",
+                ritual: "Légère et astringente, parfaite pour peaux grasses.",
+                badge: "",
+                image: "https://images.unsplash.com/photo-1601049541289-9b3b7d5d74bd?w=600&h=600&fit=crop"
+            },
+            {
+                id: 38,
+                name: "Huile de Bourrache Régénérante",
+                category: "huiles",
+                price: 44.00,
+                origin: "Bourrache du Maroc",
+                ritual: "Redonne élasticité aux peaux matures.",
+                badge: "",
+                image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600&h=600&fit=crop"
+            },
+            {
+                id: 39,
+                name: "Huile d'Onagre Féminine",
+                category: "huiles",
+                price: 40.00,
+                origin: "Onagre d'Europe",
+                ritual: "Équilibre hormonal et apaise peaux sèches.",
+                badge: "",
+                image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&h=600&fit=crop"
+            },
+            {
+                id: 40,
+                name: "Complexe Huiles Précieux",
+                category: "huiles",
+                price: 75.00,
+                origin: "Mélange de 10 huiles rares",
+                ritual: "Le soin ultime : mélange exclusif KORYA.",
+                badge: "Signature",
+                image: "https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?w=600&h=600&fit=crop"
+            },
+
+            // ÉPICERIE EXOTIQUE (20 produits)
+            {
+                id: 41,
+                name: "Vanille de Madagascar",
+                category: "epicerie",
+                price: 38.00,
+                origin: "Vanille Bourbon de Madagascar",
+                ritual: "Infusez dans vos desserts et lait chaud pour un parfum envoûtant.",
+                badge: "Gourmet",
+                image: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=600&h=600&fit=crop"
+            },
+            {
+                id: 42,
+                name: "Cannelle de Ceylan",
+                category: "epicerie",
+                price: 22.00,
+                origin: "Cannelle du Sri Lanka",
+                ritual: "Saupoudrez sur vos porridges et compotes pour un goût authentique.",
+                badge: "",
+                image: "https://images.unsplash.com/photo-1556228720-1987df1c52b9?w=600&h=600&fit=crop"
+            },
+            {
+                id: 43,
+                name: "Gingembre Confits",
+                category: "epicerie",
+                price: 18.00,
+                origin: "Gingembre du Nigeria",
+                ritual: "Dégustez seul ou dans vos thés pour un boost d'énergie.",
+                badge: "",
+                image: "https://images.unsplash.com/photo-1601049541289-9b3b7d5d74bd?w=600&h=600&fit=crop"
+            },
+            {
+                id: 44,
+                name: "Curcuma Longa Bio",
+                category: "epicerie",
+                price: 16.00,
+                origin: "Curcuma d'Inde",
+                ritual: "Ajoutez à vos plats et lait d'or pour ses vertus anti-inflammatoires.",
+                badge: "Bio",
+                image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600&h=600&fit=crop"
+            },
+            {
+                id: 45,
+                name: "Poivre Noir de Voatsimafary",
+                category: "epicerie",
+                price: 28.00,
+                origin: "Poivre de Madagascar",
+                ritual: "Concassez sur vos viandes et poissons pour une saveur unique.",
+                badge: "Rare",
+                image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&h=600&fit=crop"
+            },
+            {
+                id: 46,
+                name: "Cardamome Verte",
+                category: "epicerie",
+                price: 32.00,
+                origin: "Cardamome de Guatemala",
+                ritual: "Parfumez vos pâtisseries orientales et cafés.",
+                badge: "",
+                image: "https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?w=600&h=600&fit=crop"
+            },
+            {
+                id: 47,
+                name: "Clous de Girofle",
+                category: "epicerie",
+                price: 20.00,
+                origin: "Girofle de Zanzibar",
+                ritual: "Utilisez dans vos marinades et vins chauds.",
+                badge: "",
+                image: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=600&h=600&fit=crop"
+            },
+            {
+                id: 48,
+                name: "Noix de Muscade",
+                category: "epicerie",
+                price: 24.00,
+                origin: "Muscade de Grenade",
+                ritual: "Râpez fraîchement sur vos gratins et desserts.",
+                badge: "",
+                image: "https://images.unsplash.com/photo-1608248597279-f99d160bfbc8?w=600&h=600&fit=crop"
+            },
+            {
+                id: 49,
+                name: "Safran Pur Filaments",
+                category: "epicerie",
+                price: 85.00,
+                origin: "Safran du Maroc",
+                ritual: "Quelques filaments suffisent pour parfumer vos plats.",
+                badge: "Précieux",
+                image: "https://images.unsplash.com/photo-1601049541289-9b3b7d5d74bd?w=600&h=600&fit=crop"
+            },
+            {
+                id: 50,
+                name: "Anis Étoilé Badiane",
+                category: "epicerie",
+                price: 19.00,
+                origin: "Badiane de Chine",
+                ritual: "Infusez dans vos thés et compotes pour un goût anisé.",
+                badge: "",
+                image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600&h=600&fit=crop"
+            },
+            {
+                id: 51,
+                name: "Paprika Fumé",
+                category: "epicerie",
+                price: 15.00,
+                origin: "Paprika d'Espagne",
+                ritual: "Rehaussez vos plats espagnols et barbecues.",
+                badge: "",
+                image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&h=600&fit=crop"
+            },
+            {
+                id: 52,
+                name: "Cumin de Terre",
+                category: "epicerie",
+                price: 14.00,
+                origin: "Cumin d'Inde",
+                ritual: "Indispensable pour vos currys et tajines.",
+                badge: "",
+                image: "https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?w=600&h=600&fit=crop"
+            },
+            {
+                id: 53,
+                name: "Coriandre en Graines",
+                category: "epicerie",
+                price: 13.00,
+                origin: "Coriandre du Maroc",
+                ritual: "Torrefiez et moulez pour libérer tous les arômes.",
+                badge: "",
+                image: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=600&h=600&fit=crop"
+            },
+            {
+                id: 54,
+                name: "Fenugrec Traditionnel",
+                category: "epicerie",
+                price: 17.00,
+                origin: "Fenugrec d'Égypte",
+                ritual: "Utilisez dans vos pains et curry pour un goût caractéristique.",
+                badge: "",
+                image: "https://images.unsplash.com/photo-1608248597279-f99d160bfbc8?w=600&h=600&fit=crop"
+            },
+            {
+                id: 55,
+                name: "Sumac Acidulé",
+                category: "epicerie",
+                price: 21.00,
+                origin: "Sumac de Turquie",
+                ritual: "Saupoudrez sur vos salades et grillades pour une touche citronnée.",
+                badge: "",
+                image: "https://images.unsplash.com/photo-1601049541289-9b3b7d5d74bd?w=600&h=600&fit=crop"
+            },
+            {
+                id: 56,
+                name: "Zaatar Libanais",
+                category: "epicerie",
+                price: 26.00,
+                origin: "Mélange du Liban",
+                ritual: "Mélangez avec huile d'olive pour tremper votre pain.",
+                badge: "",
+                image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600&h=600&fit=crop"
+            },
+            {
+                id: 57,
+                name: "Ras el Hanout Royal",
+                category: "epicerie",
+                price: 29.00,
+                origin: "Mélange du Maroc",
+                ritual: "L'épice reine de vos tajines et couscous.",
+                badge: "Signature",
+                image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&h=600&fit=crop"
+            },
+            {
+                id: 58,
+                name: "Harissa Pimentée",
+                category: "epicerie",
+                price: 18.00,
+                origin: "Piment de Tunisie",
+                ritual: "Relevez vos soupes, sandwichs et marinades.",
+                badge: "",
+                image: "https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?w=600&h=600&fit=crop"
+            },
+            {
+                id: 59,
+                name: "Thym Sauvage",
+                category: "epicerie",
+                price: 12.00,
+                origin: "Thym du Maroc",
+                ritual: "Infusez pour un thé aromatique ou assaisonnez vos plats.",
+                badge: "",
+                image: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=600&h=600&fit=crop"
+            },
+            {
+                id: 60,
+                name: "Coffret Épices du Monde",
+                category: "epicerie",
+                price: 95.00,
+                origin: "Sélection de 12 épices rares",
+                ritual: "Le voyage culinaire complet dans un écrin élégant.",
+                badge: "Coffret",
+                image: "https://images.unsplash.com/photo-1608248597279-f99d160bfbc8?w=600&h=600&fit=crop"
+            }
+        ];
+
+        // ============================================
+        // GESTION DU PANIER (localStorage)
+        // ============================================
+        let cart = JSON.parse(localStorage.getItem('korya_cart')) || [];
+
+        function saveCart() {
+            localStorage.setItem('korya_cart', JSON.stringify(cart));
+            updateCartDisplay();
+        }
+
+        function addToCart(productId) {
+            const product = productsData.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    ...product,
+                    quantity: 1
+                });
+            }
+
+            saveCart();
+            openCart();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            saveCart();
+        }
+
+        function updateQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    saveCart();
+                }
+            }
+        }
+
+        function getCartTotal() {
+            return cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+        }
+
+        function getCartCount() {
+            return cart.reduce((count, item) => count + item.quantity, 0);
+        }
+
+        // ============================================
+        // AFFICHAGE DU PANIER
+        // ============================================
+        function updateCartDisplay() {
+            const cartItemsContainer = document.getElementById('cartItems');
+            const cartCountElement = document.getElementById('cartCount');
+            const cartTotalElement = document.getElementById('cartTotal');
+
+            cartCountElement.textContent = getCartCount();
+            cartTotalElement.textContent = `${getCartTotal().toFixed(2).replace('.', ',')} €`;
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div class="cart-empty">
+                        <p>Votre panier est vide</p>
+                        <p style="font-size: 0.9rem; margin-top: 0.5rem;">Découvrez notre collection exclusive</p>
+                    </div>
+                `;
+                return;
+            }
+
+            cartItemsContainer.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <img src="${item.image}" alt="${item.name}" class="cart-item-image">
+                    <div class="cart-item-details">
+                        <h4 class="cart-item-name">${item.name}</h4>
+                        <p class="cart-item-price">${item.price.toFixed(2).replace('.', ',')} €</p>
+                        <div class="cart-item-controls">
+                            <button class="quantity-btn" onclick="window.updateQuantity(${item.id}, -1)">-</button>
+                            <span class="quantity-value">${item.quantity}</span>
+                            <button class="quantity-btn" onclick="window.updateQuantity(${item.id}, 1)">+</button>
+                            <button class="remove-item" onclick="window.removeFromCart(${item.id})">Supprimer</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Export des fonctions pour le HTML
+        window.addToCart = addToCart;
+        window.removeFromCart = removeFromCart;
+        window.updateQuantity = updateQuantity;
+
+        // ============================================
+        // AFFICHAGE DES PRODUITS
+        // ============================================
+        function renderProducts(filter = 'all') {
+            const productsGrid = document.getElementById('productsGrid');
+            const filteredProducts = filter === 'all' 
+                ? productsData 
+                : productsData.filter(p => p.category === filter);
+
+            productsGrid.innerHTML = filteredProducts.map((product, index) => `
+                <article class="product-card" style="transition-delay: ${index * 50}ms">
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}" loading="lazy">
+                        ${product.badge ? `<span class="product-badge">${product.badge}</span>` : ''}
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn" onclick="window.addToCart(${product.id})">
+                                Ajouter au Panier
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <p class="product-category">${getCategoryName(product.category)}</p>
+                        <h3 class="product-name">${product.name}</h3>
+                        <p class="product-origin">${product.origin}</p>
+                        <p class="product-price">${product.price.toFixed(2).replace('.', ',')} €</p>
+                        <p class="product-ritual">🌿 ${product.ritual}</p>
+                    </div>
+                </article>
+            `).join('');
+
+            // Observer pour animation reveal des produits
+            observeProducts();
+        }
+
+        function getCategoryName(category) {
+            const names = {
+                'soins': 'Soins Esthétiques',
+                'huiles': 'Huiles Précieuses',
+                'epicerie': 'Épicerie Exotique'
+            };
+            return names[category] || category;
+        }
+
+        function observeProducts() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.product-card').forEach(card => {
+                observer.observe(card);
+            });
+        }
+
+        // ============================================
+        // FILTRES
+        // ============================================
+        function setupFilters() {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    renderProducts(btn.dataset.filter);
+                });
+            });
+        }
+
+        // ============================================
+        // NAVIGATION & CART UI
+        // ============================================
+        function setupNavigation() {
+            const navbar = document.getElementById('navbar');
+            const menuToggle = document.getElementById('menuToggle');
+            const navLinks = document.getElementById('navLinks');
+            const cartIcon = document.getElementById('cartIcon');
+            const cartDrawer = document.getElementById('cartDrawer');
+            const cartOverlay = document.getElementById('cartOverlay');
+            const closeCart = document.getElementById('closeCart');
+
+            // Scroll effect on navbar
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            // Mobile menu toggle
+            menuToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+            });
+
+            // Close mobile menu when clicking a link
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                });
+            });
+
+            // Open cart
+            cartIcon.addEventListener('click', openCart);
+
+            // Close cart
+            closeCart.addEventListener('click', closeCartDrawer);
+            cartOverlay.addEventListener('click', closeCartDrawer);
+        }
+
+        function openCart() {
+            document.getElementById('cartDrawer').classList.add('active');
+            document.getElementById('cartOverlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCartDrawer() {
+            document.getElementById('cartDrawer').classList.remove('active');
+            document.getElementById('cartOverlay').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // ============================================
+        // ANIMATIONS SCROLL (IntersectionObserver)
+        // ============================================
+        function setupScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+            document.querySelectorAll('.reveal').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // ============================================
+        // INITIALISATION
+        // ============================================
+        function init() {
+            renderProducts();
+            setupFilters();
+            setupNavigation();
+            setupScrollAnimations();
+            updateCartDisplay();
+
+            // Animation smooth scroll pour les liens d'ancre
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+
+            console.log('🌿 KORYA - Site initialized successfully');
+        }
+
+        // Lancement de l'application
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
